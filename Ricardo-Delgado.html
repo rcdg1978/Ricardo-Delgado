@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ricardo Delgado Guajardo - Gerente de Calidad y Mejora Continua</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --background-color: #f9f9f9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1a2530 100%);
+            color: white;
+            padding: 60px 0 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.03)"/></svg>');
+            background-size: 100% 100%;
+        }
+        
+        .hero-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 40px;
+        }
+        
+        .hero-text h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .hero-text h2 {
+            font-size: 1.6rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: var(--light-color);
+        }
+        
+        .hero-text p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+        
+        .contact-info {
+            margin-top: 15px;
+        }
+        
+        .contact-info p {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+            color: var(--secondary-color);
+        }
+        
+        .hero-image {
+            flex: 0 0 300px;
+            text-align: center;
+        }
+        
+        .profile-img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--secondary-color);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.03);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--secondary-color);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-btn:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        /* Main content */
+        main {
+            padding: 40px 0;
+        }
+        
+        section {
+            padding: 40px 0;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+            display: inline-block;
+            font-size: 1.8rem;
+        }
+        
+        .offer-section {
+            background-color: var(--light-color);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .offer-item {
+            margin-bottom: 25px;
+        }
+        
+        .offer-item h3 {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .kpis-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .kpi-item {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .kpi-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .kpi-item h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .kpi-item h3 i {
+            margin-right: 10px;
+        }
+        
+        .experience-item {
+            margin-bottom: 30px;
+            padding: 25px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .experience-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .company-date {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .company {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+        }
+        
+        .date {
+            color: var(--secondary-color);
+            font-style: italic;
+            background: #f5f5f5;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        .position {
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .achievements {
+            margin-top: 15px;
+        }
+        
+        .achievements li {
+            margin-bottom: 8px;
+            list-style-type: circle;
+            margin-left: 20px;
+        }
+        
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .skill-category {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skill-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--secondary-color);
+        }
+        
+        .skill-item {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .skill-item i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .language-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .language-table th, .language-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        .language-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .language-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 40px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            background: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 900px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .company-date {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-text h2 {
+                font-size: 1.3rem;
+            }
+            
+            .profile-img {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Ricardo Delgado Guajardo</h1>
+                    <h2>Gerente de Calidad y Mejora Continua</h2>
+                    <p>Ingeniero Mecánico Electricista | Maestría en administración y dirección de empresas</p>
+                    
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +52 8112-66-60-36</p>
+                        <p><i class="fas fa-envelope"></i> rcdg1978@gmail.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Mty NL México. CP 66478</p>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/ricardo-delgado-guajardo-39410726/" class="social-btn" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="mailto:rcdg1978@gmail.com" class="social-btn">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="tel:+528112666036" class="social-btn">
+                            <i class="fas fa-phone"></i>
+                        </a>
+                    </div>
+                    
+                    <a href="#contact" class="cta-button">Contactar</a>
+                </div>
+                
+                <div class="hero-image">
+                    <img src="https://media.licdn.com/dms/image/v2/D4E03AQFp1v3h3tP0-g/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1715720300894?e=1747267200&v=beta&t=3n2z8Jp6h1UwQv3p7_7QxR2Q9lwvq9Y0Yp3qN1Z1JjI" alt="Ricardo Delgado Guajardo" class="profile-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section>
+            <h2 class="section-title">Valor que Ofrezco</h2>
+            <div class="offer-section">
+                <div class="offer-item">
+                    <h3><i class="fas fa-bullseye"></i> Ofrezco</h3>
+                    <p>Mejorar los resultados operativos como reducción de quejas de cliente, reducción de scrap, incremento de productividad, incremento de First Pass Yield, de la planta entre otros.</p>
+                </div>
+                <div class="offer-item">
+                    <h3><i class="fas fa-check-circle"></i> Garantizo</h3>
+                    <p>Liderear al departamento que tenga a mi cargo así como realizar sinergias con otros departamentos para el logro de las metas de los KPI´s, por ejemplo reducción de quejas de cliente, reducción de desperdicios y rechazos internos, mejores de productividad en los proceso operativos y administrativos de la empresa.</p>
+                </div>
+                <div class="offer-item">
+                    <h3><i class="fas fa-tools"></i> Por medio de</h3>
+                    <p>Herramientas de mejora (DMAIC, Lean Mfg y Data Analytics) y la definición e implementación de estrategias en base a los KPI´s del departamento y/o negocio.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Resuelvo Problemáticas en los siguientes KPIs</h2>
+            <div class="kpis-container">
+                <div class="kpi-item">
+                    <h3><i class="fas fa-smile"></i> Incrementar satisfacción de clientes</h3>
+                </div>
+                <div class="kpi-item">
+                    <h3><i class="fas fa-trash-alt"></i> Reducción de % de desperdicios</h3>
+                </div>
+                <div class="kpi-item">
+                    <h3><i class="fas fa-chart-line"></i> Incrementar rate de producción</h3>
+                </div>
+                <div class="kpi-item">
+                    <h3><i class="fas fa-money-bill-wave"></i> Reducción de costos operativos</h3>
+                </div>
+                <div class="kpi-item">
+                    <h3><i class="fas fa-chart-bar"></i> Generar análisis de datos</h3>
+                </div>
+                <div class="kpi-item">
+                    <h3><i class="fas fa-sync-alt"></i> Reducir retrabajos</h3>
+                </div>
+                <div class="kpi-item">
+                    <h3><i class="fas fa-calculator"></i> Mejorar costos de transformación</h3>
+                </div>
+                <div class="kpi-item">
+                    <h3><i class="fas fa-comment-dots"></i> Reducir quejas de cliente</h3>
+                </div>
+                <div class="kpi-item">
+                    <h3><i class="fas fa-shield-alt"></i> Reducción de garantías</h3>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Trayectoria Profesional</h2>
+            
+            <div class="experience-item">
+                <div class="company-date">
+                    <span class="company">NIDEC Global Appliance</span>
+                    <span class="date">Oct 2024 -- Jul 2025</span>
+                </div>
+                <p class="location"><i class="fas fa-map-marker-alt"></i> Apodaca, NL. México</p>
+                <p class="position"><i class="fas fa-briefcase"></i> Gerente de Calidad</p>
+                <p><strong>Reportando a:</strong> Director de Operaciones</p>
+                <p><strong>Equipo:</strong> 4 Reportes directos, Indirectos: Ingeniero atención a clientes e Inspectores de calidad</p>
+                <p><strong>Responsable de:</strong> Garantizar el cumplimiento de las normativas del sistema de gestión de calidad de los productos manufacturados en la planta Cold, la implementación de programa de lanzamiento seguro de nuevos procesos o productos, desarrollo de proyectos para la mejora de los indicadores internos, así como la gestión del equipo de metrología de la planta.</p>
+                <div class="achievements">
+                    <h4><i class="fas fa-trophy"></i> Principales logros proyectos e implementaciones:</h4>
+                    <ul>
+                        <li>58% de reducción de retrabajos por problemas de gap radial, utilizando herramientas de Análisis y Solución de problemas para identificar la causa raíz y definir la solución más robusta para mejorar el indicador</li>
+                        <li>24% de mejora de reducción de scrap de estatores, identificando en base a herramientas estadísticas para identificar qué proveedores tienen mejor desempeño y seleccionar el de mejor desempeño.</li>
+                    </ul>
+                </div>
+                <p><strong>Competencias desarrolladas:</strong> Manejo de conflictos, Sinergias entre departamentos</p>
+            </div>
+
+            <div class="experience-item">
+                <div class="company-date">
+                    <span class="company">Carrier México</span>
+                    <span class="date">Oct-2020 -- Ago-2024</span>
+                </div>
+                
+                <p class="position"><i class="fas fa-briefcase"></i> Practitioner (Gerente de Mejora Continua) - Mar-2024 - Ago-2024</p>
+                <p><strong>Reportando a:</strong> Gerente de Planta</p>
+                <p><strong>Equipo:</strong> 0 reportes directos</p>
+                <p><strong>Responsable de:</strong> La generación e implementación de proyectos de mejora continua para reducción de costos y/o incremento de rate de producción.</p>
+                <div class="achievements">
+                    <h4><i class="fas fa-trophy"></i> Principales logros proyectos e implementaciones:</h4>
+                    <ul>
+                        <li>Incremento de rate en 2 líneas de producción de unidades condensadoras de 59 - 61 pz/hr, utilizando herramientas de Lean Mfg (Value Stream Mapping) para la identificación de cuellos de botella y balancear operaciones</li>
+                    </ul>
+                </div>
+                <p><strong>Competencias desarrolladas:</strong> Desarrollo de estrategias para generación de ahorros, Desarrollo de Value Stream Maps</p>
+                
+                <p class="position"><i class="fas fa-briefcase"></i> Líder Sr de Calidad - Abr-2022 -- Mar-2024</p>
+                <p><strong>Reportando a:</strong> Gerente Sr de Calidad</p>
+                <p><strong>Equipo:</strong> 2 reportes directos, Líder de atención a clientes e Ingeniero de Digitalización</p>
+                <p><strong>Responsable de:</strong> Desarrollo de estrategias para mejorar los rechazos de clientes de las unidades condensadoras, reducción de daños de unidades enviadas a bodegas, así como la implementación de la digitalización de los indicadores de calidad.</p>
+                <div class="achievements">
+                    <h4><i class="fas fa-trophy"></i> Principales logros proyectos e implementaciones:</h4>
+                    <ul>
+                        <li>Incrementar de 53% a 91% el cierre de las quejas a tiempo con clientes, identificando cuales son los principales problemas que tenían e implementar herramientas de mejora continua con la estructura DMAIC.</li>
+                        <li>Reducción de un 56% de las unidades con daño enviadas a bodegas de Carrier, utilizando herramientas de análisis de datos y estandarización de defectos entre bodega y planta operativa.</li>
+                        <li>Implementación de digitalización del departamento de Calidad y el área operativa, realizando brainstorming y mapeando con los gerentes cuales eran las necesidades de cada departamento.</li>
+                    </ul>
+                </div>
+                
+                <p class="position"><i class="fas fa-briefcase"></i> Líder de Calidad - Oct/2020 -- Abr/2022</p>
+                <p><strong>Reportando a:</strong> Gerente Sr de Calidad</p>
+                <p><strong>Equipo:</strong> 5 reportes directos, 2 Ingenieros de Calidad y 3 técnicos de metrología. Indirectos 15 Auditores de calidad</p>
+                <p><strong>Responsable de:</strong> Definición de indicadores de calidad, seguimiento a problemas relacionados con la calidad del producto en la manufactura de las unidades. Seguimiento a pruebas de nuevos productos y entrega de resultados al departamento de Ingeniería de producto.</p>
+                <div class="achievements">
+                    <h4><i class="fas fa-trophy"></i> Principales logros proyectos e implementaciones:</h4>
+                    <ul>
+                        <li>Reducción de un 15% el scrap operativo de la planta, implementando una base de análisis de datos y establecimiento proyectos de mejora continua para su reducción</li>
+                        <li>33% de mejora del FPY (First Pass Yield) de unidades condensadoras, realizando sinergias con proveedores que generaban los principales problemas, así como el desarrollo de personal que entendiera el funcionamiento de los equipos de prueba</li>
+                        <li>12% de mejora del FPY de unidades evaporadoras, identificando cuáles eran los operadores que generaban más problemas de soldadura de tubos y definiendo acciones de estandarización de procesos para facilitar la operación.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="company-date">
+                    <span class="company">Nidec Global Appliance</span>
+                    <span class="date">Abr /2016 -- Dic /2019</span>
+                </div>
+                <p class="position"><i class="fas fa-briefcase"></i> Líder de ingeniería de calidad</p>
+                <p><strong>Reportando a:</strong> Gerente Sr de Calidad</p>
+                <p><strong>Equipo:</strong> 5 reportes directos, 2 Ingenieros de Calidad de clientes y 3 Ingenieros de ingeniería de calidad. Indirectos 25 operarios de línea</p>
+                <p><strong>Responsable de:</strong> La atención a clientes por temas relacionados a la calidad del producto, el desarrollo de proyectos de mejora continua para la reducción de costos operativos como Scrap de la planta</p>
+                <div class="achievements">
+                    <h4><i class="fas fa-trophy"></i> Principales logros proyectos e implementaciones:</h4>
+                    <ul>
+                        <li>Se logró reducir el scrap de la planta en un 12% con herramientas de DMAIC para la solución de problemas</li>
+                        <li>Reducción del 66% de costo externo del producto por temas de calidad, identificando las principales problemáticas con una base de análisis de datos e implementando controles para mejorar los procesos operativos</li>
+                        <li>Reducción del 25% de los PPM´s de cliente, identificando cuáles eran los principales problemas con clientes y estableciendo estrategias de mejora optimizando la detección y generación de defectos.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="company-date">
+                    <span class="company">Cuprum</span>
+                    <span class="date">May-2007 -- Abr /2016</span>
+                </div>
+                <p class="position"><i class="fas fa-briefcase"></i> Superintendente General de Manufactura - Ago /2013 -- Abr /2016</p>
+                <p><strong>Reportando a:</strong> Director de Planta Ventanas</p>
+                <p><strong>Equipo:</strong> 4 reportes directos, 2 Superintendentes de Manufactura, 1 Supervisor de Mantenimiento y 1 Black Belt. Indirectos 250 entre operadores y técnicos de mantenimiento</p>
+                <p><strong>Responsable de:</strong> El seguimiento al plan de producción, costos de transformación, seguridad y ausentismo, el mantenimiento preventivo de la planta, así como el seguimiento a los proyectos de mejora continua.</p>
+                <div class="achievements">
+                    <h4><i class="fas fa-trophy"></i> Principales logros proyectos e implementaciones:</h4>
+                    <ul>
+                        <li>Reducción del 11% de los costos operativos de la planta con las iniciativas de mejora continua definiendo un sistema con proyectos kaizen desarrollado por personal operativo y administrativo</li>
+                        <li>El logro de 365 días sin accidentes, identificando principales puntos de acciones y condiciones inseguras en la planta para que estos sean mejorados.</li>
+                        <li>Reducción del 8% al 1% de rotación mensual de la planta identificando en base a encuestas de salida las principales problemáticas e implementando acciones para mejorar el indicador</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Educación, Formación y Habilidades Relevantes</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3><i class="fas fa-certificate"></i> Certificaciones</h3>
+                    <div class="skill-item">
+                        <i class="fas fa-award"></i>
+                        <p>Black Belt</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-award"></i>
+                        <p>Auditor interno de norma ISO 9001-2015</p>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-star"></i> Habilidades Profesionales</h3>
+                    <div class="skill-item">
+                        <i class="fas fa-chart-pie"></i>
+                        <p>Presentaciones efectivas</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-users"></i>
+                        <p>Liderazgo</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-cogs"></i>
+                        <p>Lean Manufacturing</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-toolbox"></i>
+                        <p>Core tools</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <p>Análisis de datos</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-hands-helping"></i>
+                        <p>Trabajo en equipo</p>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-graduation-cap"></i> Formación Académica</h3>
+                    <div class="skill-item">
+                        <i class="fas fa-diagram-project"></i>
+                        <p>Ing. Mecánico Electricista</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-diagram-project"></i>
+                        <p>Maestría en Administración y Dirección de Empresas</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 30px;"><i class="fas fa-language"></i> Idiomas</h3>
+            <table class="language-table">
+                <thead>
+                    <tr>
+                        <th>Idioma</th>
+                        <th>Hablado</th>
+                        <th>Escrito</th>
+                        <th>Lectura</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Inglés</td>
+                        <td>Avanzado</td>
+                        <td>Avanzado</td>
+                        <td>Avanzado</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3 style="margin-top: 30px;"><i class="fas fa-paint-brush"></i> Otras habilidades</h3>
+            <p>Etiquetas y artes gráficas</p>
+        </section>
+        
+        <section id="contact">
+            <h2 class="section-title">Contacto</h2>
+            <div class="offer-section">
+                <p>Estoy interesado en oportunidades donde pueda aplicar mi experiencia en calidad y mejora continua para impulsar resultados operativos excepcionales.</p>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> +52 8112-66-60-36</p>
+                    <p><i class="fas fa-envelope"></i> rcdg1978@gmail.com</p>
+                    <p><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/ricardo-delgado-guajardo-39410726/" target="_blank">linkedin.com/in/ricardo-delgado-guajardo</a></p>
+                </div>
+                <a href="mailto:rcdg1978@gmail.com" class="cta-button">Enviar mensaje</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Ricardo Delgado Guajardo - Gerente de Calidad y Mejora Continua</p>
+            <p>+52 8112-66-60-36 | rcdg1978@gmail.com</p>
+            <p><a href="https://www.linkedin.com/in/ricardo-delgado-guajardo-39410726/" target="_blank" style="color: white;"><i class="fab fa-linkedin"></i> LinkedIn</a></p>
+        </div>
+    </footer>
+</body>
+</html>
